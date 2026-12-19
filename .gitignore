@@ -1,0 +1,9 @@
+*.symvers
+*.dwo
+*.ko
+*.mod*
+*.o
+.*.cmd
+*.order
+*.dtbo
+.*.tmp

@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Connect the SFP cage at /SFP to a simulated module.
+ */
+
+#include <dt-bindings/gpio/gpio.h>
+
+/dts-v1/;
+/plugin/;
+
+&{/} {
+	sfp_sim_i2c: i2c-sim-SFP {
+		compatible = "i2c-simulator";
+		#address-cells = <1>;
+		#size-cells = <0>;
+	};
+
+	sfp_sim_gpio: sfp-sim-SFP {
+		compatible = "sfp-simulator";
+		i2c-bus = <&sfp_sim_i2c>;
+		gpio-controller;
+		#gpio-cells = <2>;
+	};
+};
+
+&{/SFP} {
+	i2c-bus = <&sfp_sim_i2c>;
+	mod-def0-gpios = <&sfp_sim_gpio 0 GPIO_ACTIVE_LOW>;
+	los-gpios = <&sfp_sim_gpio 1 GPIO_ACTIVE_HIGH>;
+	tx-fault-gpios = <&sfp_sim_gpio 2 GPIO_ACTIVE_HIGH>;
+	tx-disable-gpios = <&sfp_sim_gpio 3 GPIO_ACTIVE_HIGH>;
+};

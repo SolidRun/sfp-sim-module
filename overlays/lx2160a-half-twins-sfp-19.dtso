@@ -1,0 +1,3 @@
+// SPDX-License-Identifier: GPL-2.0
+#define SFP sfp-19
+#include "sfp-sim.dtsi"
